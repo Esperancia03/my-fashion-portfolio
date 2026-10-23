@@ -12,8 +12,13 @@
 
     <header class="header">
 
-        <a href="#" class="logo"> Espe in Fashion .</a>
-        <nav class="navbar">
+        <!-- Added the mobile menu button for smaller screens. -->
+        <a href="#Home" class="logo">Espe in Fashion.</a>
+        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+            <i class='bx bx-menu'></i>
+        </button>
+        <!-- Updated navigation with an accessibility label and scroll-aware active links. -->
+        <nav class="navbar" aria-label="Main navigation">
              <a href="#Home" class="active"> Home </a>
             <a href="#About"> About </a>
                 <a href="#Education-Skills"> Education & Skills </a>
@@ -25,10 +30,10 @@
 
 
     <div class="image">
-       
-            <img src="p2_self2.png">
-            <img src="p2_self4.png">
-            <img src="p2_self5.png">
+        <!-- Added alternative text to the introductory images for accessibility. -->
+            <img src="p2_self2.png" alt="Fashion illustration portrait">
+            <img src="p2_self4.png" alt="Fashion illustration portrait">
+            <img src="p2_self5.png" alt="Fashion illustration portrait">
     </div>
   <section id="Home" class="Home">
 
@@ -49,11 +54,10 @@
           
 
 
+      <!-- Replaced placeholder links with an email link and a contact-form link. -->
       <div class="btn-sci">
-                <a href="#"><i class='bx bxl-instagram'></i></a>
-                <a href="#"><i class='bx bxl-facebook'></i></a>
-                <a href="#"><i class='bx bxl-linkedin'></i></a>
-                <a href="#"><i class='bx bx-envelope'></i></a>
+          <a href="mailto:hello@example.com" aria-label="Send an email"><i class='bx bx-envelope'></i></a>
+          <a href="#contact" aria-label="Go to contact form"><i class='bx bx-message-rounded-dots'></i></a>
 
 
           </div>
@@ -62,8 +66,6 @@
 
         
 
-       </div>
-    
     </section>
     
 
@@ -75,8 +77,9 @@
         <div class="about-contents">
             <br><br>
        
+            <!-- Added descriptive alternative text to the About Me image. -->
             <div class="image-about">
-            <img src="p2_self6.png" >
+            <img src="p2_self6.png" alt="Esperancia Petit Frere fashion illustration">
             </div>
 
             <p>My journey as a fashion illustrator has been grown through passion, patience, and a lot of practice. As a fashion illustrator, I bring my or others' stories to life through sketching, and color. Personally, this isn't just a skill, it is rather a passion that pushes me to keep evolving in what I love the most which is creating.</p>
@@ -104,19 +107,28 @@
     <div class="myWorks-contents">
          <h1> My Works</h1>
         
+        <!-- Made each portfolio image keyboard-accessible and clickable. -->
         <div class="images">
                     
 <div class="images-1">
-        <img src="p2_img2.png">
+        <button class="gallery-item" type="button" data-title="Fashion illustration — The sketches">
+            <img src="p2_img2.png" alt="Fashion sketches">
+        </button>
         </div>
 <div class="images-2">
-        <img src="p2_img5.png">
+        <button class="gallery-item" type="button" data-title="Fashion illustration — Color study">
+            <img src="p2_img5.png" alt="Fashion color study">
+        </button>
         </div>
 <div class="images-3">
-        <img src="p2_img4.png">
+        <button class="gallery-item" type="button" data-title="Fashion illustration — Dress design">
+            <img src="p2_img4.png" alt="Fashion dress design">
+        </button>
         </div>
 <div class="images-4">
-        <img src="p2_img3.png">
+        <button class="gallery-item" type="button" data-title="Fashion illustration — Figure study">
+            <img src="p2_img3.png" alt="Fashion figure study">
+        </button>
         </div>
 
         
@@ -136,19 +148,115 @@
                     <h1> Contacts </h1>
                 </div>
 
-                <input type="text"  placeholder="Fisrt Name" class="contact-inputs" required>
+                <!-- Corrected the First Name placeholder text. -->
+                <input type="text" placeholder="First Name" class="contact-inputs" required>
                 <input type="text"  placeholder="Last Name" class="contact-inputs" required>
                 <input type="email" placeholder="Email" class="contact-inputs" required>
                 <textarea name="message" placeholder="Your Message" class="contact-inputs" required></textarea>
-                <button type="submit"> Submit </button>
+                <!-- Added a status area for contact-form submission feedback. -->
+                <button type="submit">Send message</button>
+                <p class="form-status" role="status" aria-live="polite"></p>
                 
             </form>
         </div>
 
       </section>
 
+      <!-- Added the interactive artwork lightbox with close and previous/next controls. -->
+      <div class="lightbox" role="dialog" aria-modal="true" aria-label="Expanded artwork" aria-hidden="true">
+        <button class="lightbox-close" type="button" aria-label="Close artwork preview">&times;</button>
+        <button class="lightbox-prev" type="button" aria-label="Previous artwork">&#10094;</button>
+        <figure>
+          <img class="lightbox-image" src="" alt="">
+          <figcaption class="lightbox-caption"></figcaption>
+        </figure>
+        <button class="lightbox-next" type="button" aria-label="Next artwork">&#10095;</button>
+      </div>
 
-    
-    
+    <!-- Added interactive behavior for the menu, active navigation, animations, gallery, and form. -->
+    <script>
+      const menuToggle = document.querySelector('.menu-toggle');
+      const navbar = document.querySelector('.navbar');
+      const navLinks = document.querySelectorAll('.navbar a');
+
+      menuToggle.addEventListener('click', () => {
+        const isOpen = navbar.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+      });
+
+      navLinks.forEach((link) => link.addEventListener('click', () => {
+        navbar.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open navigation menu');
+      }));
+
+      const sections = document.querySelectorAll('section[id]');
+      const updateActiveLink = () => {
+        const currentSection = [...sections].reverse().find((section) => window.scrollY >= section.offsetTop - 180);
+        navLinks.forEach((link) => link.classList.toggle('active', currentSection && link.hash === `#${currentSection.id}`));
+      };
+      window.addEventListener('scroll', updateActiveLink, { passive: true });
+      updateActiveLink();
+
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('section').forEach((section) => {
+        section.classList.add('reveal');
+        revealObserver.observe(section);
+      });
+
+      const galleryItems = [...document.querySelectorAll('.gallery-item')];
+      const lightbox = document.querySelector('.lightbox');
+      const lightboxImage = document.querySelector('.lightbox-image');
+      const lightboxCaption = document.querySelector('.lightbox-caption');
+      const lightboxClose = document.querySelector('.lightbox-close');
+      let currentArtwork = 0;
+
+      const showArtwork = (index) => {
+        currentArtwork = (index + galleryItems.length) % galleryItems.length;
+        const item = galleryItems[currentArtwork];
+        const image = item.querySelector('img');
+        lightboxImage.src = image.src;
+        lightboxImage.alt = image.alt;
+        lightboxCaption.textContent = item.dataset.title;
+      };
+      const closeLightbox = () => {
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
+      };
+
+      galleryItems.forEach((item, index) => item.addEventListener('click', () => {
+        showArtwork(index);
+        lightbox.setAttribute('aria-hidden', 'false');
+        lightbox.classList.add('open');
+        lightboxClose.focus();
+      }));
+      lightboxClose.addEventListener('click', closeLightbox);
+      document.querySelector('.lightbox-prev').addEventListener('click', () => showArtwork(currentArtwork - 1));
+      document.querySelector('.lightbox-next').addEventListener('click', () => showArtwork(currentArtwork + 1));
+      lightbox.addEventListener('click', (event) => {
+        if (event.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (!lightbox.classList.contains('open')) return;
+        if (event.key === 'Escape') closeLightbox();
+        if (event.key === 'ArrowLeft') showArtwork(currentArtwork - 1);
+        if (event.key === 'ArrowRight') showArtwork(currentArtwork + 1);
+      });
+
+      document.querySelector('.contact-info-container').addEventListener('submit', (event) => {
+        event.preventDefault();
+        const status = document.querySelector('.form-status');
+        status.textContent = 'Thanks! Your message is ready to send — connect the form to your email service to receive it.';
+        event.target.reset();
+      });
+    </script>
 </body>
 </html>
